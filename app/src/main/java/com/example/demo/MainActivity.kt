@@ -146,40 +146,45 @@ fun AppDrawerUI(
 
             SectionGrid(
                 title = "",
-                items = apps.filter { item -> item.label == "Messages" || item.label == "Notifications" }
+                items = data.menus.filter { item -> item.label == "Messages" || item.label == "Notifications" }
             )
 
             Spacer(Modifier.height(12.dp))
 
-            SectionGrid(
-                title = "Apps",
-                items = if (showAllApps) apps.filter { item -> item.label != "Messages" && item.label != "Notifications" } else apps.filter { item -> item.label != "Messages" && item.label != "Notifications" }.take(4)
-            )
+            apps.let {
+                SectionGrid(
+                    title = "Apps",
+                    items = if (showAllApps) it.filter { item -> item.label != "Messages" && item.label != "Notifications" } else it.filter { item -> item.label != "Messages" && item.label != "Notifications" }
+                        .take(4)
+                )
 
-            if (apps.size > 4) {
-                TextButton(
-                    onClick = { showAllApps = !showAllApps },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(if (showAllApps) "See Less" else "See More")
+                if (apps.size > 4) {
+                    TextButton(
+                        onClick = { showAllApps = !showAllApps },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (showAllApps) "See Less" else "See More")
+                    }
                 }
             }
 
             Spacer(Modifier.height(12.dp))
 
-            SectionGrid(
-                title = "Help More",
-                items = helpItems.filter { item ->
-                    !item.label.equals("Rate Us", ignoreCase = true) &&
-                            !item.label.equals("Sign Out", ignoreCase = true)
-                }
-            )
+            helpItems.let {
+                SectionGrid(
+                    title = "Help More",
+                    items = it.filter { item ->
+                        !item.label.equals("Rate Us", ignoreCase = true) &&
+                                !item.label.equals("Sign Out", ignoreCase = true)
+                    }
+                )
 
-            Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
 
 
-            RateUsButton(rateUs)
-            SignOutButton(signOut)
+                RateUsButton(rateUs)
+                SignOutButton(signOut)
+            }
         }
     }
 }

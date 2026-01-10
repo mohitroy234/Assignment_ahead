@@ -22,7 +22,7 @@ fun SectionGrid(title: String, items: List<MenuItem>) {
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        userScrollEnabled = false,
+        userScrollEnabled = true,
         modifier = Modifier.heightIn(max = 500.dp)
     ) {
         items(items.size) { index ->
